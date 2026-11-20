@@ -187,4 +187,6 @@ export const SONGS = [
      { id: "83", title: "Teu Toque", artist: "Get Worship", bpm: 138, timeSignature: "4/4", offset: 16.4, tom: "G", ocultarMetronomo: true },
      { id: "84", title: "Jesus Te Amamos", artist: "O Canto das Igrejas", bpm: 130.0, timeSignature: "3/4", offset: 1.70, tom: "E" },
      { id: "85", title: "Fé", artist: "Fhop Music", bpm: 156, timeSignature: "3/4", offset: 0.35, tom: "E" },
+     { id: "86", title: "Há Poder", artist: "Fhop Music", bpm: 152, timeSignature: "3/4", offset: 0.97, tom: "B" },
+     { id: "87", title: "Em Seu Nome", artist: "Som do Reino", bpm: 136, timeSignature: "4/4", offset: 1.00, tom: "G",ocultarMetronomo: true },
 ];
