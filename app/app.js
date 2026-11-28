@@ -136,7 +136,7 @@ onAuthStateChanged(auth, (user) => {
 // --- SEU CÓDIGO ORIGINAL COMEÇA AQUI EMBAIXO ---
 
 // app/app.js
-import { SONGS } from '../songs.js?v=1.929';
+import { SONGS } from '../songs.js?v=1.930';
 import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio } from './audio-engine.js?v=2';
 
 // 🔴 ÍCONES DO PLAYER (Mantém os botões redondos)
@@ -216,9 +216,9 @@ fecharExpandido.addEventListener('click', () => {
 // LÓGICA DO REPERTÓRIO DO DIA
 // ==========================================
 const REPERTORIO_DO_DIA = [
-  "Há Poder",
-  "Em Seu Nome",
-  "Ser Reconheci",
+  "Canção que não envelhece",
+  "Único",
+  "Fé",
   "Jesus Te Ama",
   "Cri"
 ];
@@ -680,10 +680,10 @@ songSearchEl.addEventListener('input', () => {
 // ==========================================
 // LÓGICA DO POP-UP DE NOVIDADES
 // ==========================================
-const VERSAO_ATUAL_APP = "1.929"; 
+const VERSAO_ATUAL_APP = "1.930"; 
 
 const HISTORICO_NOVIDADES = {
-  "1.929": ["Há Poder - Fhop Music", "Em Seu Nome - Som do Reino"],
+  "1.930": ["Único - Fhop Music"],
   "1.9": ["Digno de Tudo + Te Exaltamos — Nivea Soares", "Alfa e Omega — Julia Vitoria"] 
 };
 

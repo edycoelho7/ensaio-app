@@ -189,4 +189,5 @@ export const SONGS = [
      { id: "85", title: "Fé", artist: "Fhop Music", bpm: 156, timeSignature: "3/4", offset: 0.35, tom: "E" },
      { id: "86", title: "Há Poder", artist: "Fhop Music", bpm: 152, timeSignature: "3/4", offset: 0.97, tom: "B" },
      { id: "87", title: "Em Seu Nome", artist: "Som do Reino", bpm: 136, timeSignature: "4/4", offset: 1.00, tom: "G",ocultarMetronomo: true },
+     { id: "88", title: "Único", artist: "Fhop Music", bpm: 136, timeSignature: "4/4", offset: 72.255, tom: "G" },
 ];
