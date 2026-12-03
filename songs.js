@@ -190,4 +190,7 @@ export const SONGS = [
      { id: "86", title: "Há Poder", artist: "Fhop Music", bpm: 152, timeSignature: "3/4", offset: 0.97, tom: "B" },
      { id: "87", title: "Em Seu Nome", artist: "Som do Reino", bpm: 136, timeSignature: "4/4", offset: 1.00, tom: "G",ocultarMetronomo: true },
      { id: "88", title: "Único", artist: "Fhop Music", bpm: 136, timeSignature: "4/4", offset: 72.255, tom: "G" },
+     { id: "89", title: "Louve", artist: "Lukas Agustinho", bpm: 127, timeSignature: "4/4", offset: 0.18, tom: "D" },
+     { id: "90", title: "É Tudo Sobre Você", artist: "Morada", bpm: 138, timeSignature: "4/4", offset: 3.36, tom: "C" },
+     { id: "91", title: "Ele é Deus", artist: "Get Worship", bpm: 79, timeSignature: "4/4", offset: 0.14, tom: "A" },
 ];
