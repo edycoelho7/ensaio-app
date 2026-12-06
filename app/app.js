@@ -136,7 +136,7 @@ onAuthStateChanged(auth, (user) => {
 // --- SEU CÓDIGO ORIGINAL COMEÇA AQUI EMBAIXO ---
 
 // app/app.js
-import { SONGS } from '../songs.js?v=1.931';
+import { SONGS } from '../songs.js?v=1.932';
 import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio } from './audio-engine.js?v=2';
 
 // 🔴 ÍCONES DO PLAYER (Mantém os botões redondos)
@@ -216,10 +216,10 @@ fecharExpandido.addEventListener('click', () => {
 // LÓGICA DO REPERTÓRIO DO DIA
 // ==========================================
 const REPERTORIO_DO_DIA = [
-  "Ele é Deus",
-  "É Tudo Sobre Você",
-  "jes",
-  "Jesus Te Ama",
+  "Louve",
+  "Jireh - Get",
+  "João Viu + Além do Rio Azul",
+  "Jesus Te Am",
   "Cri"
 ];
 
@@ -680,10 +680,10 @@ songSearchEl.addEventListener('input', () => {
 // ==========================================
 // LÓGICA DO POP-UP DE NOVIDADES
 // ==========================================
-const VERSAO_ATUAL_APP = "1.931"; 
+const VERSAO_ATUAL_APP = "1.932"; 
 
 const HISTORICO_NOVIDADES = {
-  "1.931": ["Louve - Lukas Agustinho", "Ele é Deus - Get Worship", "É Tudo Sobre Você - Morada"],
+  "1.932": ["Louve - Lukas Agustinho", "Ele é Deus - Get Worship", "É Tudo Sobre Você - Morada"],
   "1.9": ["Digno de Tudo + Te Exaltamos — Nivea Soares", "Alfa e Omega — Julia Vitoria"] 
 };
 
