@@ -548,6 +548,8 @@ function handleProgressChange(e) {
   isDragging = false;
   if (selectedSong && getCurrentTime() > 0) {
     seekTo(e.target.value, selectedSong);
+
+    atualizarPosicaoMediaSession();
   }
 }
 
@@ -607,6 +609,10 @@ playBtn.addEventListener('click', async () => {
           isPaused = false;
           playBtn.innerHTML = ICON_PAUSE;
       }
+      if ('mediaSession' in navigator) {
+  navigator.mediaSession.playbackState = state === "paused" ? "paused" : "playing";
+}
+atualizarPosicaoMediaSession();
       return;
   }
 
@@ -1080,6 +1086,17 @@ function atualizarMediaSession(song) {
     : 'default';
   const imgPath = `https://res.cloudinary.com/dahzww1gv/image/upload/${artistImgName}.jpg`;
 
+  navigator.mediaSession.setActionHandler('seekto', (details) => {
+    const duration = getDuration();
+    if (duration > 0 && details.seekTime != null) {
+      const percent = (details.seekTime / duration) * 100;
+      seekTo(percent, selectedSong);
+      atualizarPosicaoMediaSession();
+    }
+  });
+
+  atualizarPosicaoMediaSession();
+
   navigator.mediaSession.metadata = new MediaMetadata({
     title: song.title || 'Sem título',
     artist: song.artist || 'Desconhecido',
@@ -1088,6 +1105,21 @@ function atualizarMediaSession(song) {
       { src: imgPath, sizes: '512x512', type: 'image/jpeg' }
     ]
   });
+
+  function atualizarPosicaoMediaSession() {
+  if (!('mediaSession' in navigator) || !('setPositionState' in navigator.mediaSession)) return;
+
+  const duration = getDuration();
+  const position = getCurrentTime();
+
+  if (duration > 0) {
+    navigator.mediaSession.setPositionState({
+      duration: duration,
+      playbackRate: 1.0,
+      position: Math.min(position, duration)
+    });
+  }
+}
 
   navigator.mediaSession.playbackState = 'playing';
 
