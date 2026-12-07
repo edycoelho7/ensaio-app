@@ -5,6 +5,11 @@ let pitchShift;
 let currentTom = 0; 
 
 let isPlaying = false;
+let onSongEndCallback = null;
+
+export function setOnSongEnd(callback) {
+  onSongEndCallback = callback;
+}
 let schedulerTimerId = null;
 let currentNoteTime = 0;
 let currentBeatInBar = 0;
@@ -110,6 +115,8 @@ function scheduler(song, beatsPerBar) {
     // AJUSTE AQUI: Usamos o tempo absoluto (sem subtrair o offset de novo)
     const timeInSong = currentNoteTime - startTime; 
 
+    if (timeInSong >= songDuration) break; // <-- ADICIONE ESTA LINHA
+
     const { activeSegment, nextSegment } = getSegmentAtTime(song, timeInSong);
     const secPerBeat = secondsPerBeat(activeSegment.bpm);
 
@@ -162,6 +169,15 @@ export async function startAll(song) {
   vozSource = connectAndStartBuffer(cachedVozBuf, startAt, vozGain);
   playbackSource = connectAndStartBuffer(cachedPlaybackBuf, startAt, playbackGain);
 
+  playbackSource.onended = () => {
+    if (isPlaying) {
+      stopAll();
+      if (typeof onSongEndCallback === 'function') {
+        onSongEndCallback();
+      }
+    }
+  };
+
   currentBeatInBar = 0;
   currentNoteTime = startAt + offset;
 
@@ -176,12 +192,22 @@ export function seekTo(percent, song) {
 
   if (schedulerTimerId) { clearInterval(schedulerTimerId); schedulerTimerId = null; }
   try { vozSource && vozSource.stop(); } catch(e) {}
+  if (playbackSource) playbackSource.onended = null;
   try { playbackSource && playbackSource.stop(); } catch(e) {}
 
   startTime = audioCtx.currentTime - offsetTime;
 
   vozSource = connectAndStartBuffer(cachedVozBuf, audioCtx.currentTime, vozGain, offsetTime);
   playbackSource = connectAndStartBuffer(cachedPlaybackBuf, audioCtx.currentTime, playbackGain, offsetTime);
+
+  playbackSource.onended = () => {
+    if (isPlaying) {
+      stopAll();
+      if (typeof onSongEndCallback === 'function') {
+        onSongEndCallback();
+      }
+    }
+  };
 
   const beatsPerBar = parseInt(String(song.timeSignature).split('/')[0], 10) || 4;
   const songOffset = Number(song.offset) || 0;
@@ -228,6 +254,7 @@ export function stopAll() {
   if (!audioCtx) return;
   if (schedulerTimerId) { clearInterval(schedulerTimerId); schedulerTimerId = null; }
   try { vozSource && vozSource.stop(); } catch(e) {}
+  if (playbackSource) playbackSource.onended = null;
   try { playbackSource && playbackSource.stop(); } catch(e) {}
   vozSource = null; playbackSource = null;
   isPlaying = false;

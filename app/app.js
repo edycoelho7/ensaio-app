@@ -137,7 +137,7 @@ onAuthStateChanged(auth, (user) => {
 
 // app/app.js
 import { SONGS } from '../songs.js?v=1.932';
-import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio } from './audio-engine.js?v=2';
+import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio, setOnSongEnd } from './audio-engine.js?v=3';
 
 // 🔴 ÍCONES DO PLAYER (Mantém os botões redondos)
 const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="#030814"><path d="M8 5v14l11-7z"></path></svg>`;
@@ -519,19 +519,14 @@ function updateProgress() {
   const duration = getDuration();
 
   if (duration > 0 && !isDragging) {
-    if (current >= duration - 0.05) {
-      seekTo(0, selectedSong); 
-    } else {
-      currentTimeDisplay.textContent = formatTime(current);
-      durationDisplay.textContent = formatTime(duration);
-      const percentage = (current / duration) * 100;
-      
-      // Sincroniza as duas barras
-      progressBar.value = percentage;
-      progressBar.style.setProperty('--value', `${percentage}%`);
-      progressBarLarge.value = percentage;
-      progressBarLarge.style.setProperty('--value', `${percentage}%`);
-    }
+    currentTimeDisplay.textContent = formatTime(current);
+    durationDisplay.textContent = formatTime(duration);
+    const percentage = (current / duration) * 100;
+
+    progressBar.value = percentage;
+    progressBar.style.setProperty('--value', `${percentage}%`);
+    progressBarLarge.value = percentage;
+    progressBarLarge.style.setProperty('--value', `${percentage}%`);
   }
   animationFrameId = requestAnimationFrame(updateProgress);
 }
@@ -620,6 +615,7 @@ playBtn.addEventListener('click', async () => {
 
   try {
     await startAll(selectedSong);
+    atualizarMediaSession(selectedSong);
     setVozVolume(parseFloat(vozVol.value));
     setPlaybackVolume(parseFloat(playbackVol.value));
     setMetroVolume(parseFloat(metroVol.value));
@@ -1067,4 +1063,42 @@ if (prevBtnLarge) {
 
 if (nextBtnLarge) {
   nextBtnLarge.addEventListener('click', () => tocarProximaOuAnterior(true));
+}
+
+// ==========================================
+// AUTOPLAY E CONTROLE NA TELA DE BLOQUEIO
+// ==========================================
+setOnSongEnd(() => {
+  tocarProximaOuAnterior(true);
+});
+
+function atualizarMediaSession(song) {
+  if (!('mediaSession' in navigator) || !song) return;
+
+  const artistImgName = song.artist 
+    ? song.artist.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-') 
+    : 'default';
+  const imgPath = `https://res.cloudinary.com/dahzww1gv/image/upload/${artistImgName}.jpg`;
+
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: song.title || 'Sem título',
+    artist: song.artist || 'Desconhecido',
+    album: 'Ensaio App',
+    artwork: [
+      { src: imgPath, sizes: '512x512', type: 'image/jpeg' }
+    ]
+  });
+
+  navigator.mediaSession.setActionHandler('play', () => {
+    if (isPaused) playBtn.click();
+  });
+  navigator.mediaSession.setActionHandler('pause', () => {
+    if (!isPaused) playBtn.click();
+  });
+  navigator.mediaSession.setActionHandler('nexttrack', () => {
+    tocarProximaOuAnterior(true);
+  });
+  navigator.mediaSession.setActionHandler('previoustrack', () => {
+    tocarProximaOuAnterior(false);
+  });
 }
