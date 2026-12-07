@@ -580,6 +580,8 @@ async function forcePlay() {
     setMetroVolume(parseFloat(metroVol.value));
     setTom(parseInt(tomSlider.value, 10)); 
 
+    atualizarMediaSession(selectedSong);
+
     updateProgress();
     playBtn.innerHTML = ICON_PAUSE;
   } catch (err) {
@@ -1095,7 +1097,7 @@ function atualizarMediaSession(song) {
     }
   });
 
-  atualizarPosicaoMediaSession();
+  atualizarPosicaoMediaSession(true);
 
   navigator.mediaSession.metadata = new MediaMetadata({
     title: song.title || 'Sem título',
@@ -1106,17 +1108,17 @@ function atualizarMediaSession(song) {
     ]
   });
 
-  function atualizarPosicaoMediaSession() {
+  function atualizarPosicaoMediaSession(forcarZero = false) {
   if (!('mediaSession' in navigator) || !('setPositionState' in navigator.mediaSession)) return;
 
   const duration = getDuration();
-  const position = getCurrentTime();
+  const position = forcarZero ? 0 : getCurrentTime();
 
   if (duration > 0) {
     navigator.mediaSession.setPositionState({
       duration: duration,
       playbackRate: 1.0,
-      position: Math.min(position, duration)
+      position: Math.max(0, Math.min(position, duration))
     });
   }
 }
