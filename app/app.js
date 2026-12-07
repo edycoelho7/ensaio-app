@@ -137,7 +137,7 @@ onAuthStateChanged(auth, (user) => {
 
 // app/app.js
 import { SONGS } from '../songs.js?v=1.932';
-import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio, setOnSongEnd } from './audio-engine.js?v=4';
+import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio, setOnSongEnd } from './audio-engine.js?v=5';
 
 // 🔴 ÍCONES DO PLAYER (Mantém os botões redondos)
 const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="#030814"><path d="M8 5v14l11-7z"></path></svg>`;

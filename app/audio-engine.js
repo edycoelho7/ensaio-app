@@ -6,7 +6,7 @@ function getSilentAudio() {
   if (silentAudio) return silentAudio;
 
   const sampleRate = 8000;
-  const numSamples = sampleRate; // 1 segundo de silêncio
+  const numSamples = sampleRate * 10; // 1 segundo de silêncio
   const buffer = new ArrayBuffer(44 + numSamples);
   const view = new DataView(buffer);
 
@@ -319,13 +319,12 @@ export function getCurrentTime() {
 // A PONTE PARA O IPHONE: Desbloqueio de Áudio
 // ==========================================
 export function unlockAudio() {
-  // 1. Força a inicialização do Tone.js instantaneamente no clique
   if (typeof Tone !== 'undefined') {
-      Tone.start();
+    Tone.start();
   }
-  
-  // 2. Garante que o contexto nativo também acorde, caso já tenha sido criado
   if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
+    audioCtx.resume();
   }
+  // Inicia o áudio silencioso IMEDIATAMENTE no clique para o Chrome não bloquear
+  getSilentAudio().play().catch(() => {});
 }
