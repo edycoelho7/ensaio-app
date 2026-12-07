@@ -1,5 +1,39 @@
 // app/audio-engine.js
 let audioCtx;
+let silentAudio = null;
+
+function getSilentAudio() {
+  if (silentAudio) return silentAudio;
+
+  const sampleRate = 8000;
+  const numSamples = sampleRate; // 1 segundo de silêncio
+  const buffer = new ArrayBuffer(44 + numSamples);
+  const view = new DataView(buffer);
+
+  const writeStr = (offset, str) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + numSamples, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate, true);
+  view.setUint16(32, 1, true);
+  view.setUint16(34, 8, true);
+  writeStr(36, 'data');
+  view.setUint32(40, numSamples, true);
+  for (let i = 44; i < 44 + numSamples; i++) view.setUint8(i, 128);
+
+  const blob = new Blob([buffer], { type: 'audio/wav' });
+  silentAudio = new Audio(URL.createObjectURL(blob));
+  silentAudio.loop = true;
+  return silentAudio;
+}
 let masterGain, vozGain, playbackGain, metroGain;
 let pitchShift; 
 let currentTom = 0; 
@@ -183,6 +217,7 @@ export async function startAll(song) {
 
   schedulerTimerId = setInterval(() => scheduler(song, beatsPerBar), lookahead);
   isPlaying = true;
+  getSilentAudio().play().catch(() => {});
 }
 
 export function seekTo(percent, song) {
@@ -246,6 +281,7 @@ export async function togglePause() {
     return "paused";
   } else if (audioCtx.state === 'suspended') {
     await audioCtx.resume(); 
+    if (silentAudio) silentAudio.play().catch(() => {});
     return "playing";
   }
 }
@@ -253,6 +289,7 @@ export async function togglePause() {
 export function stopAll() {
   if (!audioCtx) return;
   if (schedulerTimerId) { clearInterval(schedulerTimerId); schedulerTimerId = null; }
+  if (silentAudio) silentAudio.pause();
   try { vozSource && vozSource.stop(); } catch(e) {}
   if (playbackSource) playbackSource.onended = null;
   try { playbackSource && playbackSource.stop(); } catch(e) {}

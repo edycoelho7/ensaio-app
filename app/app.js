@@ -137,7 +137,7 @@ onAuthStateChanged(auth, (user) => {
 
 // app/app.js
 import { SONGS } from '../songs.js?v=1.932';
-import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio, setOnSongEnd } from './audio-engine.js?v=3';
+import { startAll, stopAll, togglePause, seekTo, setVozVolume, setPlaybackVolume, setMetroVolume, setTom, getDuration, getCurrentTime, unlockAudio, setOnSongEnd } from './audio-engine.js?v=4';
 
 // 🔴 ÍCONES DO PLAYER (Mantém os botões redondos)
 const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="#030814"><path d="M8 5v14l11-7z"></path></svg>`;
@@ -1088,6 +1088,8 @@ function atualizarMediaSession(song) {
       { src: imgPath, sizes: '512x512', type: 'image/jpeg' }
     ]
   });
+
+  navigator.mediaSession.playbackState = 'playing';
 
   navigator.mediaSession.setActionHandler('play', () => {
     if (isPaused) playBtn.click();
